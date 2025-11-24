@@ -1,6 +1,16 @@
+import { createLoginAttempt } from "../data/loginAttempts.js";
+
 export const login = (req, res) => {
   const { email } = req.body;
-  // Mock login
+
+  // capture best-effort client info
+  const ip = req.headers["x-forwarded-for"] || req.ip || null;
+  const userAgent = req.get("User-Agent") || null;
+
+  // record mock login attempt (success = true for this mock)
+  createLoginAttempt({ identifier: email || 'unknown', success: true, ip, userAgent });
+
+  // Mock login response (unchanged)
   res.json({
     message: "Login successful (mock)",
     user: {
